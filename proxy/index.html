@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>TechLogistics Panel</title></head>
+<body>
+    <h1>📦 Gestión de Inventario</h1>
+    <input id="prod" placeholder="Producto">
+    <input id="cant" type="number" placeholder="Cantidad">
+    <button onclick="add()">Añadir</button>
+    <ul id="lista"></ul>
+
+    <script>
+        // Al usar Proxy Inverso, la URL es relativa
+        const API = "/api/stock"; 
+
+        async function load() {
+            const res = await fetch(API);
+            const data = await res.json();
+            document.getElementById('lista').innerHTML = data
+                .map(i => `<li>${i.nombre}: ${i.cantidad}</li>`).join('');
+        }
+
+        async function add() {
+            const nombre = document.getElementById('prod').value;
+            const cantidad = document.getElementById('cant').value;
+            await fetch(API, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ nombre, cantidad })
+            });
+            load();
+        }
+        load();
+    </script>
+</body>
+</html>
