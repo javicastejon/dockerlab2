@@ -57,8 +57,8 @@ Debéis configurar un archivo `docker-compose.yml` que orqueste **tres servicios
 
 ⚠️ **Nota Crítica**
 
-- El servicio `database`:
-  - Solo debe pertenecer a la red `private-zone`
+- El servicio `database` (mongo):
+  - Solo debe pertenecer a la red `backend-net` (internal como en VBox)
   - ❌ No debe ser accesible desde el proxy
   - ❌ No debe ser accesible desde el navegador
 
@@ -68,7 +68,18 @@ Debéis configurar un archivo `docker-compose.yml` que orqueste **tres servicios
 
 El archivo `docker-compose.yml` debe cumplir con lo siguiente:
 
-### 🔧 Variables de Entorno
+### Variables de Entorno
 - Usar una variable de entorno para la URL de conexión a MongoDB  
   ```env
   MONGO_URL=mongodb://database:27017/inventario
+
+### Dependencias
+- El api-gateway debe esperar a que la database esté lista.
+
+### Puertos
+- Solo el puerto 80 (Proxy) debe ser accesible desde localhost
+
+### Redes
+- `proxy` --> frontend-net (bridge)
+- `gateway` --> frontend-net (bridge) - backend-net (internal)
+- `database` --> backend-net (internal)
