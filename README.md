@@ -22,15 +22,13 @@ Debéis crear un `Dockerfile` en la carpeta `/gateway` que implemente **Multi-st
 
 #### Stage 1 – Build
 - Usar la imagen base `node:20-alpine`
-- Copiar los archivos de dependencias
-- Instalar los paquetes necesarios
+- Copiar los archivos de dependencias (package*.json)
+- Instalar los paquetes necesarios (npm install)
 
 #### Stage 2 – Production
 - Copiar **solo** los `node_modules` y el código fuente desde la etapa anterior
-
-🔐 **Seguridad**
-- La aplicación **no debe ejecutarse como root**
-- Usad el usuario `node` preexistente en la imagen
+- Se tiene que publicar por el puerto 3000
+- Para poder lanzar el programa hay que ejecutar `node` y llamar al fichero de ejecución principal
 
 ---
 
@@ -71,6 +69,6 @@ Debéis configurar un archivo `docker-compose.yml` que orqueste **tres servicios
 El archivo `docker-compose.yml` debe cumplir con lo siguiente:
 
 ### 🔧 Variables de Entorno
-- Usar un archivo `.env` para la URL de conexión a MongoDB  
+- Usar una variable de entorno para la URL de conexión a MongoDB  
   ```env
   MONGO_URL=mongodb://database:27017/inventario
